@@ -1,8 +1,61 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <math.h>
 #include <locale.h>
 const double PI = 3.14159265358979323846;
+
+float leg_a(float a, float b);
+float area_triangle(float a, float b);
+float compare_triangle(float a1, float b1, float a2, float b2);
+void draw_triangle(int b, int h, char sym);
+void show_area(float a, int b);
+void print_definition(void);
+void show_figure(float a, int b, char sym);
+void show_compare(float a1, int b1, float a2, int b2);
+float input_angle(void);
+int input_leg(void);
+char input_params(char sym, float a1, int b1, float a2, int b2);
+void print_menu(void);
+
+int main(void)
+{
+    int choice;
+    char sym;
+    float alpha1, alpha2;
+    int b1, b2;
+    setlocale(LC_ALL, "Russian");
+    input_params(sym, alpha1, b1, alpha2, b2);
+    do
+    {
+        print_menu();
+        scanf("%d", &choice);
+        switch (choice)
+        {
+        case 1:
+            show_area(alpha1, b1);
+            break;
+        case 2:
+            print_definition();
+            break;
+        case 3:
+            show_figure(alpha1, b1, sym);
+            break;
+        case 4:
+            show_compare(alpha1, b1, alpha2, b2);
+            break;
+        case 5:
+            input_params(sym, alpha1, b1, alpha2, b2);
+            break;
+        case 0:
+            printf("Выход из программы.\n");
+            break;
+        default:
+            printf("Неверный пункт меню, попробуйте ещё раз.\n");
+        }
+    } while (choice != 0);
+    return 0;
+}
+
 float leg_a(float a, float b)
 {
     return (float)(b * tan(a * PI / 180.0));
@@ -10,12 +63,6 @@ float leg_a(float a, float b)
 float area_triangle(float a, float b)
 {
     return leg_a(a, b) * b / 2;
-}
-int get_height_symbols(float a, int b)
-{
-    int h = (int)(leg_a(a, (float)b) + 0.5);
-    if (h < 1) h = 1;
-    return h;
 }
 float compare_triangle(float a1, float b1, float a2, float b2)
 {
@@ -50,7 +97,7 @@ void print_definition(void)
 }
 void show_figure(float a, int b, char sym)
 {
-    int h = get_height_symbols(a, b);
+    int h = (leg_a(a, (float)b));
     printf("Высота (катет a) = %d симв.\n\n", h);
     draw_triangle(b, h, sym);
 }
@@ -85,16 +132,17 @@ int input_leg(void)
     } while (x <= 0);
     return x;
 }
-void input_params(char* sym, float* a1, int* b1, float* a2, int* b2)
+char input_params(char sym, float a1, int b1, float a2, int b2)
 {
-    printf("Введите символ из которого будет строиться фигура: ");
-    scanf(" %c", sym);
+    printf("Введите символ для построения\n");
+    scanf("%c", &sym);
     printf("--- Первый треугольник ---\n");
-    *a1 = input_angle();
-    *b1 = input_leg();
+    a1 = input_angle();
+    b1 = input_leg();
     printf("--- Второй треугольник (для сравнения) ---\n");
-    *a2 = input_angle();
-    *b2 = input_leg();
+    a2 = input_angle();
+    b2 = input_leg();
+    return sym;
 }
 void print_menu(void)
 {
@@ -105,42 +153,4 @@ void print_menu(void)
     printf("5 - Ввести новые параметры\n");
     printf("0 - Выход\n");
     printf("Ваш выбор: ");
-}
-int main(void)
-{
-    int choice;
-    char sym;
-    float alpha1, alpha2;
-    int b1, b2;
-    setlocale(LC_ALL, "Russian");
-    input_params(&sym, &alpha1, &b1, &alpha2, &b2);
-    do
-    {
-        print_menu();
-        scanf("%d", &choice);
-        switch (choice)
-        {
-        case 1:
-            show_area(alpha1, b1);
-            break;
-        case 2:
-            print_definition();
-            break;
-        case 3:
-            show_figure(alpha1, b1, sym);
-            break;
-        case 4:
-            show_compare(alpha1, b1, alpha2, b2);
-            break;
-        case 5:
-            input_params(&sym, &alpha1, &b1, &alpha2, &b2);
-            break;
-        case 0:
-            printf("Выход из программы.\n");
-            break;
-        default:
-            printf("Неверный пункт меню, попробуйте ещё раз.\n");
-        }
-    } while (choice != 0);
-    return 0;
 }
